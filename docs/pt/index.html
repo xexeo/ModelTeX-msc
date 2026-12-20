@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-msc — Message Sequence Charts (ITU-T Z.120) em LaTeX e TikZ</title>
+  <meta name="description" content="Message Sequence Charts (ITU-T Z.120) com instâncias, linhas de vida com barra de término, mensagens, gates de moldura, condições hexagonais, temporizadores ampulheta, corregions e expressões inline em LaTeX e TikZ sobre modeltex-base (OMG DD 1.1).">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-msc/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-msc/pt/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="../favicon.svg" alt="Ícone modeltex-msc">
+        <span>ModelTeX<span class="suffix">-msc</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Visão Geral</a>
+        <a href="#quickref">Referência Rápida</a>
+        <a href="#references">Referências</a>
+        <a href="https://github.com/xexeo/ModelTeX-msc">GitHub</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Idioma">
+          <a href="../"><span class="flag flag-us"></span>EN</a>
+          <a href="./" aria-current="page"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-logo-wrap"><img class="hero-logo" src="../logo.svg" alt="Logo modeltex-msc"></div>
+        <div class="badges">
+          <span class="badge">Em desenvolvimento · v0.1.0-dev</span>
+          <span class="badge">OMG DD 1.1 · modeltex-base</span>
+          <span class="badge">ITU-T Z.120 · Message Sequence Charts</span>
+          <span class="badge">pdfLaTeX e LuaLaTeX</span>
+        </div>
+        <h1>Message Sequence Charts (ITU-T Z.120) em LaTeX e TikZ</h1>
+        <p class="lead">Desenhe <strong>Message Sequence Charts (ITU-T Z.120)</strong> normativos — eixos de instância com barras de término, mensagens horizontais/inclinadas, gates de moldura, condições hexagonais, temporizadores ampulheta (<code>set</code>/<code>timeout</code>/<code>reset</code>), corregions e expressões inline — sobre <code>modeltex-base</code> (OMG DD 1.1).</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-msc">GitHub</a>
+          <a class="btn btn-secondary" href="#overview">Manual (em breve)</a>
+          <a class="btn btn-secondary" href="#quickref">Referência rápida</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">Arquitetura e Recursos ITU-T Z.120 Planejados</h2>
+        <p class="sec-sub">Em implementação ativa segundo o padrão de programação literária da família ModelTeX (<code>modeltex-msc.dtx</code>).</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Instâncias e Mensagens</span>
+            <h3>Linhas de Vida, Barras e Gates</h3>
+            <p>Cabeçalhos de instância, eixos verticais, barras sólidas de término (ou parada <code>X</code>), mensagens horizontais/inclinadas e gates de ambiente.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Exclusivos Z.120</span>
+            <h3>Timers, Condições e Corregions</h3>
+            <p>Temporizadores ampulheta de primeira classe (set, timeout, reset), condições hexagonais abrangentes, segmentos tracejados de corregion e molduras <code>alt</code>/<code>opt</code>/<code>loop</code>/<code>par</code>.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">OMG DD 1.1</span>
+            <h3>Modo Monocromático e Verificação</h3>
+            <p>Construído sobre <code>modeltex-base</code> com personalização local/global, modo estritamente P&amp;B <code>[monochrome]</code> e testes em pdfLaTeX e LuaLaTeX.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Referência Rápida (API Planejada)</h2>
+        <p class="sec-sub">Ambiente: <code>\begin{mscdiagram}[opções] ... \end{mscdiagram}</code>. A referência completa de comandos e os exemplos compilados serão publicados na <code>v0.1.0</code>.</p>
+      </div>
+    </section>
+
+    <section class="alt" id="references">
+      <div class="wrap">
+        <h2 class="sec-title">Referências, Padrões e Ferramentas</h2>
+        <p class="sec-sub">Recomendação normativa ITU-T Z.120 e pacotes complementares da família ModelTeX.</p>
+        <ul>
+          <li><a href="https://www.itu.int/rec/T-REC-Z.120" target="_blank" rel="noopener">Recomendação ITU-T Z.120 — Message Sequence Chart (MSC)</a></li>
+          <li><a href="https://xexeo.github.io/ModelTeX-sdl/pt/" target="_blank" rel="noopener">ModelTeX-sdl — Diagramas de Processo ITU-T Z.100 SDL/GR (norma irmã)</a></li>
+          <li><a href="https://xexeo.github.io/ModelTeX-uml/pt/" target="_blank" rel="noopener">ModelTeX-uml — Diagramas de Sequência OMG UML 2.5.1 (pacote complementar)</a></li>
+          <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">OMG Diagram Definition (DD) 1.1 Specification</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
+  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-msc — ITU-T Z.120 Message Sequence Charts for LaTeX &amp; TikZ</title>
+  <meta name="description" content="ITU-T Z.120 Message Sequence Charts (MSC) with instance lifelines, foot bars, messages, frame gates, hexagonal conditions, hourglass timers, coregions, and inline expressions for LaTeX and TikZ over modeltex-base (OMG DD 1.1).">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-msc/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-msc/pt/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="favicon.svg" alt="modeltex-msc icon">
+        <span>ModelTeX<span class="suffix">-msc</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#quickref">Quick Reference</a>
+        <a href="#references">References</a>
+        <a href="https://github.com/xexeo/ModelTeX-msc">GitHub</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-msc logo"></div>
+        <div class="badges">
+          <span class="badge">In development · v0.1.0-dev</span>
+          <span class="badge">OMG DD 1.1 · modeltex-base</span>
+          <span class="badge">ITU-T Z.120 · Message Sequence Charts</span>
+          <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
+        </div>
+        <h1>ITU-T Z.120 Message Sequence Charts in LaTeX &amp; TikZ</h1>
+        <p class="lead">Draw normative <strong>ITU-T Z.120 Message Sequence Charts (MSC)</strong> — instance axes with foot bars, horizontal/sloped messages, frame gates, hexagonal conditions, hourglass timers (<code>set</code>/<code>timeout</code>/<code>reset</code>), coregions, and inline expressions — over <code>modeltex-base</code> (OMG DD 1.1).</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-msc">GitHub</a>
+          <a class="btn btn-secondary" href="#overview">Manual (soon)</a>
+          <a class="btn btn-secondary" href="#quickref">Quick Reference</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">Planned Architecture &amp; ITU-T Z.120 Features</h2>
+        <p class="sec-sub">Currently in active implementation following the ModelTeX literate programming standard (<code>modeltex-msc.dtx</code>).</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Instances &amp; Messages</span>
+            <h3>Lifelines, Foot Bars &amp; Gates</h3>
+            <p>Instance heads, vertical axes, solid termination foot bars (or <code>X</code> stop), horizontal/sloped messages, and environment frame gates.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Z.120 Exclusives</span>
+            <h3>Timers, Conditions &amp; Coregions</h3>
+            <p>First-class hourglass timers (set, timeout, reset), spanning hexagonal conditions, dashed coregion concurrency segments, and <code>alt</code>/<code>opt</code>/<code>loop</code>/<code>par</code> frames.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">OMG DD 1.1</span>
+            <h3>Print-Ready Monochrome &amp; Verification</h3>
+            <p>Built on <code>modeltex-base</code> with local/global styling, pure black-and-white <code>[monochrome]</code> output, and dual-engine tests.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Quick Reference (Planned API)</h2>
+        <p class="sec-sub">Environment: <code>\begin{mscdiagram}[options] ... \end{mscdiagram}</code>. Final command reference and compiled examples will be published with <code>v0.1.0</code>.</p>
+      </div>
+    </section>
+
+    <section class="alt" id="references">
+      <div class="wrap">
+        <h2 class="sec-title">References, Standards &amp; Tools</h2>
+        <p class="sec-sub">Normative ITU-T Z.120 recommendation and complementary ModelTeX packages.</p>
+        <ul>
+          <li><a href="https://www.itu.int/rec/T-REC-Z.120" target="_blank" rel="noopener">ITU-T Recommendation Z.120 — Message Sequence Chart (MSC)</a></li>
+          <li><a href="https://xexeo.github.io/ModelTeX-sdl/" target="_blank" rel="noopener">ModelTeX-sdl — ITU-T Z.100 SDL/GR Process Diagrams (companion standard)</a></li>
+          <li><a href="https://xexeo.github.io/ModelTeX-uml/" target="_blank" rel="noopener">ModelTeX-uml — OMG UML 2.5.1 Sequence Diagrams (complementary package)</a></li>
+          <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">OMG Diagram Definition (DD) 1.1 Specification</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
+  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+</body>
+</html>
