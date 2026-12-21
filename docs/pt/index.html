@@ -20,6 +20,7 @@
       </a>
       <nav class="nav-links">
         <a href="#overview">Visão Geral</a>
+        <a href="#examples">Exemplos</a>
         <a href="#quickref">Referência Rápida</a>
         <a href="#references">Referências</a>
         <a href="https://github.com/xexeo/ModelTeX-msc">GitHub</a>
@@ -37,16 +38,15 @@
       <div class="wrap">
         <div class="hero-logo-wrap"><img class="hero-logo" src="../logo.svg" alt="Logo modeltex-msc"></div>
         <div class="badges">
-          <span class="badge">Em desenvolvimento · v0.1.0-dev</span>
+          <span class="badge stable">v0.1.0 · ITU-T Z.120 MSC</span>
           <span class="badge">OMG DD 1.1 · modeltex-base</span>
-          <span class="badge">ITU-T Z.120 · Message Sequence Charts</span>
           <span class="badge">pdfLaTeX e LuaLaTeX</span>
         </div>
         <h1>Message Sequence Charts (ITU-T Z.120) em LaTeX e TikZ</h1>
-        <p class="lead">Desenhe <strong>Message Sequence Charts (ITU-T Z.120)</strong> normativos — eixos de instância com barras de término, mensagens horizontais/inclinadas, gates de moldura, condições hexagonais, temporizadores ampulheta (<code>set</code>/<code>timeout</code>/<code>reset</code>), corregions e expressões inline — sobre <code>modeltex-base</code> (OMG DD 1.1).</p>
+        <p class="lead">Desenhe <strong>Message Sequence Charts (ITU-T Z.120)</strong> normativos — eixos de instância sólidos com barras de término, mensagens horizontais e inclinadas, gates de moldura, condições hexagonais, temporizadores ampulheta (<code>set</code>/<code>timeout</code>/<code>reset</code>), corregions tracejadas e expressões inline — sobre <code>modeltex-base</code> (OMG DD 1.1).</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-msc">GitHub</a>
-          <a class="btn btn-secondary" href="#overview">Manual (em breve)</a>
+          <a class="btn btn-secondary" href="../manual.pdf">Manual</a>
           <a class="btn btn-secondary" href="#quickref">Referência rápida</a>
           <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
         </div>
@@ -55,41 +55,82 @@
 
     <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">Arquitetura e Recursos ITU-T Z.120 Planejados</h2>
-        <p class="sec-sub">Em implementação ativa segundo o padrão de programação literária da família ModelTeX (<code>modeltex-msc.dtx</code>).</p>
+        <h2 class="sec-title">Cobertura Normativa ITU-T Z.120 sobre OMG DD 1.1</h2>
+        <p class="sec-sub">Gerado a partir de uma única fonte literária em 4 fases (<code>modeltex-msc.dtx</code>) com suíte executável de 5 testes.</p>
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Instâncias e Mensagens</span>
             <h3>Linhas de Vida, Barras e Gates</h3>
-            <p>Cabeçalhos de instância, eixos verticais, barras sólidas de término (ou parada <code>X</code>), mensagens horizontais/inclinadas e gates de ambiente.</p>
+            <p>Eixos <code>\MSCInstance</code> com linhas sólidas e barras horizontais de término (ou <code>\MSCStop</code> em <code>X</code>), setas <code>\MSCMessage</code> horizontais/inclinadas e gates de moldura <code>left</code>/<code>right</code>.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Exclusivos Z.120</span>
             <h3>Timers, Condições e Corregions</h3>
-            <p>Temporizadores ampulheta de primeira classe (set, timeout, reset), condições hexagonais abrangentes, segmentos tracejados de corregion e molduras <code>alt</code>/<code>opt</code>/<code>loop</code>/<code>par</code>.</p>
+            <p>Temporizadores ampulheta (<code>\MSCTimerSet</code>, <code>\MSCTimerTimeout</code>, <code>\MSCTimerReset</code>), hexágonos <code>\MSCCondition</code>, corregions tracejadas e molduras <code>MSCInline</code> (<code>alt</code>/<code>opt</code>/<code>loop</code>/<code>par</code>).</p>
           </article>
           <article class="card">
             <span class="pill-tag">OMG DD 1.1</span>
             <h3>Modo Monocromático e Verificação</h3>
-            <p>Construído sobre <code>modeltex-base</code> com personalização local/global, modo estritamente P&amp;B <code>[monochrome]</code> e testes em pdfLaTeX e LuaLaTeX.</p>
+            <p>Personalização com <code>\ModelTeXSetStyle</code> em 12 estilos <code>msc/*</code>, ajuste automático <code>\diagramfit</code>, modo P&amp;B puro <code>[monochrome]</code> e testes em pdfLaTeX e LuaLaTeX.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="quickref">
+    <section id="examples">
       <div class="wrap">
-        <h2 class="sec-title">Referência Rápida (API Planejada)</h2>
-        <p class="sec-sub">Ambiente: <code>\begin{mscdiagram}[opções] ... \end{mscdiagram}</code>. A referência completa de comandos e os exemplos compilados serão publicados na <code>v0.1.0</code>.</p>
+        <h2 class="sec-title">Exemplos Renderizados (ITU-T Z.120 MSC)</h2>
+        <p class="sec-sub">Compilados diretamente dos fontes independentes em <code>examples/</code> com <code>pdflatex</code> e convertidos a 180 DPI.</p>
+        <div class="cards-2">
+          <article class="card">
+            <span class="pill-tag">Handshake · Gates e Ampulhetas</span>
+            <h3>Handshake de Telecom: Gate de Moldura, Timers e Condição</h3>
+            <div class="fig"><img src="../ex-handshake-timers.png" alt="Diagrama MSC ITU-T Z.120 de handshake dentro da moldura msc Handshake com gate de entrada, temporizadores ampulheta T1 e T2, ação AllocContext e hexágono Connected"></div>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Concorrência · Inline e Stop</span>
+            <h3>ConcurrentDispatch: Corregion, Expressões Inline, Mensagem Inclinada e Stop</h3>
+            <div class="fig"><img src="../ex-inline-coregion.png" alt="Diagrama MSC ITU-T Z.120 demonstrando corregion tracejada em Router, molduras alt e opt aninhadas, mensagem inclinada e parada X em Worker"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Monocromático · Preto e Branco</span>
+            <h3>Modo Preto e Branco Puro (<code>\begin{mscdiagram}[monochrome]</code>)</h3>
+            <div class="fig"><img src="../ex-monochrome.png" alt="Diagrama Message Sequence Chart ITU-T Z.120 em preto e branco puro"></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="alt" id="references">
+    <section class="alt" id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Referência Rápida e Compilação</h2>
+        <p class="sec-sub">Envolva os gráficos em <code>\begin{mscdiagram}[opções] ... \end{mscdiagram}</code>. <a href="../manual.pdf">Consulte o manual completo</a> para todas as opções, temporizadores, corregions, expressões inline e testes.</p>
+        <pre><code>\usepackage{modeltex-msc}
+
+\begin{mscdiagram}[title=Handshake,step=9mm,colsep=34mm]
+  \MSCInstance{ue}{UE}
+  \MSCInstance{bs}{BS}
+  \MSCInstance{core}{Core}
+  \MSCMessage{left}{ue}{AttachReq}
+  \MSCTimerSet[side=left,duration=5s]{ue}{T1}
+  \MSCMessage{ue}{bs}{RRCConnect}
+  \MSCAction{core}{AllocContext()}
+  \MSCTimerReset{ue}{T1}
+  \MSCCondition{ue,bs,core}{Connected}
+\end{mscdiagram}</code></pre>
+        <pre><code>latex modeltex-msc.ins
+pdflatex -halt-on-error modeltex-msc-tests.tex
+lualatex -halt-on-error modeltex-msc-tests.tex
+lualatex -jobname=manual modeltex-msc.dtx</code></pre>
+      </div>
+    </section>
+
+    <section id="references">
       <div class="wrap">
         <h2 class="sec-title">Referências, Padrões e Ferramentas</h2>
-        <p class="sec-sub">Recomendação normativa ITU-T Z.120 e pacotes complementares da família ModelTeX.</p>
+        <p class="sec-sub">Recomendação normativa ITU-T Z.120 e pacotes complementares da família ModelTeX (normas oficiais não possuem DOI).</p>
         <ul>
-          <li><a href="https://www.itu.int/rec/T-REC-Z.120" target="_blank" rel="noopener">Recomendação ITU-T Z.120 — Message Sequence Chart (MSC)</a></li>
+          <li><a href="https://www.itu.int/rec/T-REC-Z.120" target="_blank" rel="noopener">Recomendação ITU-T Z.120 (02/2011) — Message Sequence Chart (MSC)</a></li>
           <li><a href="https://xexeo.github.io/ModelTeX-sdl/pt/" target="_blank" rel="noopener">ModelTeX-sdl — Diagramas de Processo ITU-T Z.100 SDL/GR (norma irmã)</a></li>
           <li><a href="https://xexeo.github.io/ModelTeX-uml/pt/" target="_blank" rel="noopener">ModelTeX-uml — Diagramas de Sequência OMG UML 2.5.1 (pacote complementar)</a></li>
           <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">OMG Diagram Definition (DD) 1.1 Specification</a></li>
